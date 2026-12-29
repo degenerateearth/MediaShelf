@@ -16,6 +16,7 @@ extension EnvironmentValues {
 
 enum Artwork {
     static func load(_ film: Film, _ scope: Access) async -> UIImage? {
+        if let saved = SavedCover.read(scope, film), let image = UIImage(data: saved.bytes) { return image }
         let file = scope.root.appendingPathComponent(film.id)
         let cacheKey = film.id as NSString
         if let image = scope.cache.object(forKey: cacheKey) { return image }

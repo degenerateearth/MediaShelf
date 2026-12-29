@@ -28,7 +28,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Drive.swift</string>
+			<string>CoverPicker.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -39,7 +39,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Film.swift</string>
+			<string>CoverService.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -50,7 +50,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Parser.swift</string>
+			<string>Drive.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -61,7 +61,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Scanner.swift</string>
+			<string>Film.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -72,11 +72,33 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Shelf.swift</string>
+			<string>Parser.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
 		<key>000000000000000000000007</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>Scanner.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>000000000000000000000008</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>Shelf.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>000000000000000000000009</key>
 		<dict>
 			<key>explicitFileType</key>
 			<string>wrapper.application</string>
@@ -87,11 +109,11 @@
 			<key>sourceTree</key>
 			<string>BUILT_PRODUCTS_DIR</string>
 		</dict>
-		<key>000000000000000000000008</key>
+		<key>00000000000000000000000A</key>
 		<dict>
 			<key>children</key>
 			<array>
-				<string>000000000000000000000007</string>
+				<string>000000000000000000000009</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
@@ -100,7 +122,7 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>000000000000000000000009</key>
+		<key>00000000000000000000000B</key>
 		<dict>
 			<key>children</key>
 			<array>
@@ -110,6 +132,8 @@
 				<string>000000000000000000000004</string>
 				<string>000000000000000000000005</string>
 				<string>000000000000000000000006</string>
+				<string>000000000000000000000007</string>
+				<string>000000000000000000000008</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
@@ -118,79 +142,95 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>00000000000000000000000A</key>
+		<key>00000000000000000000000C</key>
 		<dict>
 			<key>children</key>
 			<array>
-				<string>000000000000000000000009</string>
-				<string>000000000000000000000008</string>
+				<string>00000000000000000000000B</string>
+				<string>00000000000000000000000A</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>00000000000000000000000B</key>
+		<key>00000000000000000000000D</key>
 		<dict>
 			<key>fileRef</key>
 			<string>000000000000000000000001</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
-		<key>00000000000000000000000C</key>
+		<key>00000000000000000000000E</key>
 		<dict>
 			<key>fileRef</key>
 			<string>000000000000000000000002</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
-		<key>00000000000000000000000D</key>
+		<key>00000000000000000000000F</key>
 		<dict>
 			<key>fileRef</key>
 			<string>000000000000000000000003</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
-		<key>00000000000000000000000E</key>
+		<key>000000000000000000000010</key>
 		<dict>
 			<key>fileRef</key>
 			<string>000000000000000000000004</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
-		<key>00000000000000000000000F</key>
+		<key>000000000000000000000011</key>
 		<dict>
 			<key>fileRef</key>
 			<string>000000000000000000000005</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
-		<key>000000000000000000000010</key>
+		<key>000000000000000000000012</key>
 		<dict>
 			<key>fileRef</key>
 			<string>000000000000000000000006</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
-		<key>000000000000000000000011</key>
+		<key>000000000000000000000013</key>
+		<dict>
+			<key>fileRef</key>
+			<string>000000000000000000000007</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>000000000000000000000014</key>
+		<dict>
+			<key>fileRef</key>
+			<string>000000000000000000000008</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>000000000000000000000015</key>
 		<dict>
 			<key>buildActionMask</key>
 			<string>2147483647</string>
 			<key>files</key>
 			<array>
-				<string>00000000000000000000000B</string>
-				<string>00000000000000000000000C</string>
 				<string>00000000000000000000000D</string>
 				<string>00000000000000000000000E</string>
 				<string>00000000000000000000000F</string>
 				<string>000000000000000000000010</string>
+				<string>000000000000000000000011</string>
+				<string>000000000000000000000012</string>
+				<string>000000000000000000000013</string>
+				<string>000000000000000000000014</string>
 			</array>
 			<key>isa</key>
 			<string>PBXSourcesBuildPhase</string>
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
 		</dict>
-		<key>000000000000000000000012</key>
+		<key>000000000000000000000016</key>
 		<dict>
 			<key>buildActionMask</key>
 			<string>2147483647</string>
@@ -201,7 +241,7 @@
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
 		</dict>
-		<key>000000000000000000000013</key>
+		<key>000000000000000000000017</key>
 		<dict>
 			<key>buildActionMask</key>
 			<string>2147483647</string>
@@ -212,123 +252,32 @@
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
 		</dict>
-		<key>000000000000000000000014</key>
-		<dict>
-			<key>buildSettings</key>
-			<dict>
-				<key>CODE_SIGN_STYLE</key>
-				<string>Automatic</string>
-				<key>CURRENT_PROJECT_VERSION</key>
-				<string>1</string>
-				<key>GENERATE_INFOPLIST_FILE</key>
-				<string>YES</string>
-				<key>INFOPLIST_KEY_UIApplicationSceneManifest_Generation</key>
-				<string>YES</string>
-				<key>INFOPLIST_KEY_UILaunchScreen_Generation</key>
-				<string>YES</string>
-				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone</key>
-				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
-				<key>MARKETING_VERSION</key>
-				<string>0.1</string>
-				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
-				<string>com.degenerateearth.MediaShelfMobile</string>
-				<key>PRODUCT_NAME</key>
-				<string>$(TARGET_NAME)</string>
-				<key>SWIFT_OPTIMIZATION_LEVEL</key>
-				<string>-Onone</string>
-				<key>TARGETED_DEVICE_FAMILY</key>
-				<string>1</string>
-			</dict>
-			<key>isa</key>
-			<string>XCBuildConfiguration</string>
-			<key>name</key>
-			<string>Debug</string>
-		</dict>
-		<key>000000000000000000000015</key>
-		<dict>
-			<key>buildSettings</key>
-			<dict>
-				<key>CODE_SIGN_STYLE</key>
-				<string>Automatic</string>
-				<key>CURRENT_PROJECT_VERSION</key>
-				<string>1</string>
-				<key>GENERATE_INFOPLIST_FILE</key>
-				<string>YES</string>
-				<key>INFOPLIST_KEY_UIApplicationSceneManifest_Generation</key>
-				<string>YES</string>
-				<key>INFOPLIST_KEY_UILaunchScreen_Generation</key>
-				<string>YES</string>
-				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone</key>
-				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
-				<key>MARKETING_VERSION</key>
-				<string>0.1</string>
-				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
-				<string>com.degenerateearth.MediaShelfMobile</string>
-				<key>PRODUCT_NAME</key>
-				<string>$(TARGET_NAME)</string>
-				<key>SWIFT_OPTIMIZATION_LEVEL</key>
-				<string>-O</string>
-				<key>TARGETED_DEVICE_FAMILY</key>
-				<string>1</string>
-			</dict>
-			<key>isa</key>
-			<string>XCBuildConfiguration</string>
-			<key>name</key>
-			<string>Release</string>
-		</dict>
-		<key>000000000000000000000016</key>
-		<dict>
-			<key>buildConfigurations</key>
-			<array>
-				<string>000000000000000000000014</string>
-				<string>000000000000000000000015</string>
-			</array>
-			<key>defaultConfigurationIsVisible</key>
-			<string>0</string>
-			<key>defaultConfigurationName</key>
-			<string>Release</string>
-			<key>isa</key>
-			<string>XCConfigurationList</string>
-		</dict>
-		<key>000000000000000000000017</key>
-		<dict>
-			<key>buildConfigurationList</key>
-			<string>000000000000000000000016</string>
-			<key>buildPhases</key>
-			<array>
-				<string>000000000000000000000011</string>
-				<string>000000000000000000000012</string>
-				<string>000000000000000000000013</string>
-			</array>
-			<key>buildRules</key>
-			<array/>
-			<key>dependencies</key>
-			<array/>
-			<key>isa</key>
-			<string>PBXNativeTarget</string>
-			<key>name</key>
-			<string>MediaShelf</string>
-			<key>productName</key>
-			<string>MediaShelf</string>
-			<key>productReference</key>
-			<string>000000000000000000000007</string>
-			<key>productType</key>
-			<string>com.apple.product-type.application</string>
-		</dict>
 		<key>000000000000000000000018</key>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
-				<key>CLANG_ENABLE_MODULES</key>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Automatic</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>1</string>
+				<key>GENERATE_INFOPLIST_FILE</key>
 				<string>YES</string>
-				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
-				<string>17.0</string>
-				<key>SDKROOT</key>
-				<string>iphoneos</string>
+				<key>INFOPLIST_KEY_UIApplicationSceneManifest_Generation</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UILaunchScreen_Generation</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone</key>
+				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
+				<key>MARKETING_VERSION</key>
+				<string>0.1</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>com.degenerateearth.MediaShelfMobile</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
 				<key>SWIFT_OPTIMIZATION_LEVEL</key>
 				<string>-Onone</string>
-				<key>SWIFT_VERSION</key>
-				<string>5.0</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
 			</dict>
 			<key>isa</key>
 			<string>XCBuildConfiguration</string>
@@ -339,16 +288,28 @@
 		<dict>
 			<key>buildSettings</key>
 			<dict>
-				<key>CLANG_ENABLE_MODULES</key>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Automatic</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>1</string>
+				<key>GENERATE_INFOPLIST_FILE</key>
 				<string>YES</string>
-				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
-				<string>17.0</string>
-				<key>SDKROOT</key>
-				<string>iphoneos</string>
+				<key>INFOPLIST_KEY_UIApplicationSceneManifest_Generation</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UILaunchScreen_Generation</key>
+				<string>YES</string>
+				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone</key>
+				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
+				<key>MARKETING_VERSION</key>
+				<string>0.1</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>com.degenerateearth.MediaShelfMobile</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
 				<key>SWIFT_OPTIMIZATION_LEVEL</key>
 				<string>-O</string>
-				<key>SWIFT_VERSION</key>
-				<string>5.0</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
 			</dict>
 			<key>isa</key>
 			<string>XCBuildConfiguration</string>
@@ -373,6 +334,85 @@
 		<dict>
 			<key>buildConfigurationList</key>
 			<string>00000000000000000000001A</string>
+			<key>buildPhases</key>
+			<array>
+				<string>000000000000000000000015</string>
+				<string>000000000000000000000016</string>
+				<string>000000000000000000000017</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>MediaShelf</string>
+			<key>productName</key>
+			<string>MediaShelf</string>
+			<key>productReference</key>
+			<string>000000000000000000000009</string>
+			<key>productType</key>
+			<string>com.apple.product-type.application</string>
+		</dict>
+		<key>00000000000000000000001C</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>CLANG_ENABLE_MODULES</key>
+				<string>YES</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SWIFT_OPTIMIZATION_LEVEL</key>
+				<string>-Onone</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>00000000000000000000001D</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>CLANG_ENABLE_MODULES</key>
+				<string>YES</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SWIFT_OPTIMIZATION_LEVEL</key>
+				<string>-O</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>00000000000000000000001E</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>00000000000000000000001C</string>
+				<string>00000000000000000000001D</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Release</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>00000000000000000000001F</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>00000000000000000000001E</string>
 			<key>compatibilityVersion</key>
 			<string>Xcode 14.0</string>
 			<key>developmentRegion</key>
@@ -385,20 +425,20 @@
 				<string>Base</string>
 			</array>
 			<key>mainGroup</key>
-			<string>00000000000000000000000A</string>
+			<string>00000000000000000000000C</string>
 			<key>productRefGroup</key>
-			<string>000000000000000000000008</string>
+			<string>00000000000000000000000A</string>
 			<key>projectDirPath</key>
 			<string></string>
 			<key>projectRoot</key>
 			<string></string>
 			<key>targets</key>
 			<array>
-				<string>000000000000000000000017</string>
+				<string>00000000000000000000001B</string>
 			</array>
 		</dict>
 	</dict>
 	<key>rootObject</key>
-	<string>00000000000000000000001B</string>
+	<string>00000000000000000000001F</string>
 </dict>
 </plist>

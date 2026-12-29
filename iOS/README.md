@@ -1,6 +1,6 @@
 # MediaShelf for iPhone
 
-This separate iOS 17+ target leaves the Intel app and portable database alone. It uses the same four video extensions and a standalone copy of the Mac filename parser and requisite model declarations from f71d6e0. No service, account, database migration or network artwork lookup is required.
+This separate iOS 17+ target leaves the Intel app and portable database alone. It uses the same four video extensions and a standalone copy of the Mac filename parser and requisite model declarations from f71d6e0. Browsing and playback work offline. Optional cover searches use public APIs with no account or key.
 
 ## Try on an iPhone 16e
 
@@ -26,3 +26,20 @@ xcrun swiftc -D SCAN_TEST Sources/{Film,Parser,Scanner}.swift Tests/main.swift -
 The Codex Cloud SwiftUI viewer compiles Sources to WebAssembly. It starts on seven fictional entries. The folder controls swap sample state, and Play and Pause each advance ten simulated seconds. Reload resets progress. No actual USB, persistence, cover extraction, device codec or iOS permission checks run there. To repeat the viewer test with Python Playwright and Chromium installed on the Cloud machine, run `python Tests/preview.py 3000` while the viewer is serving that port.
 
 Apple references include [iPhone 16e specifications](https://support.apple.com/en-us/122208), [external storage](https://support.apple.com/en-euro/guide/iphone/iph95baac91f/ios) and [directory access](https://developer.apple.com/documentation/uikit/providing-access-to-directories).
+
+## Optional artwork
+
+Open a title → Find cover art. Choose image from Files works without a search and accepts a readable image up to 20 MB. Use a local file to stay offline. Otherwise review and edit the full search text. Add a year if helpful. Nothing is submitted as you type. Avoid private names. Search sends that field in a GET request to the named provider plus fixed API parameters, app identification and ordinary network information such as IP address. The series or movie determines the provider. The app does not attach a path, file, library listing, playback history or account. Like any search service, providers can log queries. Neither API requires a credential so there is no Keychain entry.
+
+Select a result to fetch its image from the provider CDN. Check the source link, then tap Use this cover. One override applies across all episodes grouped under a series title in the selected library. Restore local art removes the override. Search results are transient. A chosen thumbnail and matching source details are cached only in the app’s protected, purgeable Caches directory, keyed by a digest of the folder and series or relative movie path. Disconnect does not delete overrides. iOS can evict them. Local sidecars and embedded artwork remain unchanged. No background requests, tracking, uploads, automatic retry or redirects. Rate limits, no eligible matches and offline failures leave previous covers available.
+
+- [TVmaze public API](https://www.tvmaze.com/api) for series. Search by name, then compare premiere year and language. API data is attributed with source links under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Retain credit and share adapted data under that license if redistributed. Poster rights remain with their owners. TVmaze permits client image caching. This implementation keeps only a selected, downsampled image for personal display.
+- [Wikimedia Commons](https://commons.wikimedia.org/) for movie posters via [MediaWiki imageinfo](https://www.mediawiki.org/wiki/API:Imageinfo). Only Public domain or CC0 labels qualify. Licensing metadata may be wrong or incomplete. Verify the file page and local rights. Many modern movies have no eligible poster. The app identifies itself per [Wikimedia API policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_API_Usage_Guidelines). No TMDB integration or account is required.
+- Cloud demo uses generated fictional choices and changes the poster palette without network requests. It does not exercise native APIs, Files import or persistence. Run the existing preview test for both mock searches and restore. On a Mac, test the response decoders offline with the following commands.
+
+```sh
+xcrun swiftc -D COVER_TEST Sources/CoverService.swift Tests/Covers.swift -o /tmp/shelf-covers
+/tmp/shelf-covers
+```
+
+On iPhone first test with airplane mode and a local JPEG, relaunch and restore. Check that failed searches keep the local cover. Only if comfortable sending a public query, try one series and one classic film. Verify attribution, matching, cancellation and the saved cover after relaunching offline.

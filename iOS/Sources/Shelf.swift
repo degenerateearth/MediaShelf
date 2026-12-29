@@ -15,12 +15,18 @@ let panel = Color(red: 0.08, green: 0.09, blue: 0.12)
 struct Poster: View {
     let film: Film
     let wide: Bool
+    let revision: Int
     #if os(iOS)
     @State private var cover: UIImage?
     @Environment(\.driveAccess) private var access
     #endif
     var body: some View {
-        let tint = [Color.blue, Color.orange, Color.purple, teal, Color.pink][film.art % 5]
+        #if os(iOS)
+        let style = film.art
+        #else
+        let style = film.art + revision
+        #endif
+        let tint = [Color.blue, Color.orange, Color.purple, teal, Color.pink][style % 5]
         ZStack {
             LinearGradient(colors: [tint.opacity(0.45), tint, .black], startPoint: .topLeading, endPoint: .bottomTrailing)
             Circle().fill(Color.white.opacity(0.75)).frame(width: wide ? 92 : 55, height: wide ? 92 : 55)
@@ -60,7 +66,7 @@ struct Poster: View {
             }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
         }.frame(height: wide ? 196 : 170).clipped().cornerRadius(12)
         #if os(iOS)
-        .task(id: (access?.root.path ?? "") + film.id) {
+        .task(id: (access?.root.path ?? "") + film.id + String(revision)) {
             cover = nil
             if let access {
                 let image = await Artwork.load(film, access)
@@ -72,6 +78,7 @@ struct Poster: View {
 }
 
 struct Shelf: View {
+    @State var choices: [String:Int] = [:]
     @State var films: [Film] = []
     @State var selected: Film?
     @State var filter = "All"
@@ -117,7 +124,7 @@ struct Shelf: View {
                             #endif
                         } else if let film = selected {
                             Button("‹  My Library") { selected = nil; demoPlaying = false; note = "" }.foregroundColor(teal)
-                            Poster(film: film, wide: true)
+                            Poster(film: film, wide: true, revision: choices[film.coverKey] ?? 0)
                             if let subtitle = film.subtitle { Text(subtitle).font(.headline) }
                             Text(film.id).font(.subheadline)
                             Text(film.info).foregroundColor(.gray)
@@ -126,6 +133,7 @@ struct Shelf: View {
                             } else {
                                 action(demoPlaying ? "Pause sample" : playTitle(film)) { play(film) }
                             }
+                            CoverPicker(film: film, choices: $choices).id(film.id)
                             if film.tv {
                                 if let next = nextEpisode(film) {
                                     Button("Next episode  ·  " + next.label) { open(next) }.foregroundColor(teal)
@@ -166,7 +174,7 @@ struct Shelf: View {
                                 TextField("Search titles", text: $query).padding(12).background(panel).cornerRadius(10)
                             }
                             if let first = visible.first {
-                                Button { open(first) } label: { Poster(film: first, wide: true) }
+                                Button { open(first) } label: { Poster(film: first, wide: true, revision: choices[first.coverKey] ?? 0) }
                                 row("Continue Watching", visible.filter { progress[$0.id] != nil })
                                 row("Movies", visible.filter { !$0.tv })
                                 row("TV Shows", shows)
@@ -227,7 +235,7 @@ struct Shelf: View {
                         ForEach(items) { film in
                             Button { open(film) } label: {
                                 VStack(alignment: .leading) {
-                                    Poster(film: film, wide: false)
+                                    Poster(film: film, wide: false, revision: choices[film.coverKey] ?? 0)
                                     if let elapsed = progress[film.id], let total = durations[film.id], total > 0 {
                                         ZStack(alignment: .leading) {
                                             Color.gray.opacity(0.35).frame(width: 122, height: 4)
